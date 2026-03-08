@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task 6 - Carousal</title>
+    <link rel="stylesheet" href="css/six.css">
+</head>
+
+<body>
+    <h1 class="head">Task 6-Carousel</h1>
+
+<div class="carousel" id="carousel">
+    <img src="images/image1.webp" class="active">
+    <img src="images/image2.jpg">
+    <img src="images/image3.webp">
+</div>
+
+<div class="home">
+        <button onclick="window.location.href='index.html'">GO home</button>
+    </div>
+
+<script>
+    let images = document.querySelectorAll(".carousel img");
+let index = 0;
+let interval;
+
+function showImage() {
+    images.forEach((img) => img.classList.remove("active"));
+    images[index].classList.add("active");
+
+    index++;
+    if (index === images.length) {
+        index = 0;
+    }
+}
+
+function startCarousel() {
+    interval = setInterval(showImage, 3000);
+}
+
+function stopCarousel() {
+    clearInterval(interval);
+}
+
+const carousel = document.getElementById("carousel");
+
+carousel.addEventListener("mouseover", stopCarousel);
+carousel.addEventListener("mouseout", startCarousel);
+
+startCarousel();
+</script>
+
+</body>
+</html>

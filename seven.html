@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React User List</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body{
+      font-family: Arial;
+      text-align:center;
+      margin-top:40px;
+    }
+
+    ul{
+      list-style:none;
+      padding:0;
+    }
+
+    li{
+      padding:8px;
+      font-size:18px;
+    }
+
+    .spinner{
+      margin:20px auto;
+      border:6px solid #f3f3f3;
+      border-top:6px solid #3498db;
+      border-radius:50%;
+      width:40px;
+      height:40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>User List</h2>
+
+<!-- React renders here -->
+<div id="root"></div>
+
+<script type="text/babel">
+
+function UserList() {
+
+  const [users,setUsers] = React.useState([]);
+  const [loading,setLoading] = React.useState(true);
+
+  React.useEffect(()=>{
+
+    fetch("https://jsonplaceholder.typicode.com/users")
+    .then(res => res.json())
+    .then(data=>{
+      setUsers(data);
+      setLoading(false);
+    });
+
+  },[]);
+
+  return(
+    <div>
+
+      {loading ? (
+        <div className="spinner"></div>
+      ) : (
+        <ul>
+          {users.map(user => (
+            <li key={user.id}>{user.name}</li>
+          ))}
+        </ul>
+      )}
+
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<UserList />);
+
+</script>
+<div class="home">
+        <button onclick="window.location.href='index.html'">GO home</button>
+    </div>
+
+</body>
+</html>

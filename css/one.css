@@ -1,0 +1,76 @@
+.head{
+    text-align: center;
+}
+
+.pricing-container{
+    display:flex;
+    gap:100px;
+    flex-wrap:wrap;
+    margin-left:100px;
+}
+
+.plan{
+    background:white;
+    padding:30px;
+    width:250px;
+    text-align:center;
+    border-radius:10px;
+    transition:0.3s;
+    border:1px solid black;
+    margin-top:50px;
+}
+
+.plan h2{
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:28px;
+    margin:15px 0;
+    color:#333;
+}
+
+.plan ul{
+    list-style:none;
+    padding:0;
+}
+
+.plan ul li{
+    padding:8px 0;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#007BFF;
+    color:white;                              
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.plan:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 20px grey;
+}                        
+
+/* Responsive */
+
+@media(max-width:767px){
+    .pricing-container{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+.home{
+    margin-top:50px;
+    margin-left:500px;
+}
+.home button{
+    width:200px;
+    height:50px;
+background-color: rgb(191, 236, 221);
+border:none;
+border-radius:10px;
+font-size:20px;
+}
